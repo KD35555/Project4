@@ -1,0 +1,20 @@
+{% extends "blogs/base.html" %}
+
+{% block content %}
+    <h1>博客文章列表</h1>
+
+    {% for post in posts %}
+        <div style="border: 1px solid #ccc; margin: 10px 0; padding: 10px;">
+            <h3>{{ post.title }}</h3>
+            <p>
+                <small>{{ post.date_added|date:'Y-m-d H:i' }}</small>
+                {% if post.owner == request.user %}
+                    | <a href="{% url 'blogs:edit_post' post.id %}">编辑</a>
+                {% endif %}
+            </p>
+            <p>{{ post.text|linebreaks }}</p>
+        </div>
+    {% empty %}
+        <p>还没有文章。</p>
+    {% endfor %}
+{% endblock content %}

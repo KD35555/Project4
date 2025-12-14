@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <title>博客项目</title>
+</head>
+<body>
+    <header>
+        <a href="{% url 'blogs:index' %}">主页</a>
+        {% if user.is_authenticated %}
+            | 你好, {{ user.username }}.
+            <a href="{% url 'blogs:new_post' %}">发布新文章</a>
+            <form action="{% url 'logout' %}" method="post" style="display:inline;">
+                {% csrf_token %}
+                <button type="submit">注销</button>
+            </form>
+        {% else %}
+            | <a href="{% url 'login' %}">登录</a>
+        {% endif %}
+    </header>
+    <hr>
+
+    <main>
+        {% block content %}{% endblock content %}
+    </main>
+</body>
+</html>
